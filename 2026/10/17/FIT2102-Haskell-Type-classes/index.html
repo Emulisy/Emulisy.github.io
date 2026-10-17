@@ -1,0 +1,1671 @@
+<!DOCTYPE html><html lang="[&quot;zh-CN&quot;,&quot;en&quot;,&quot;default&quot;]" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>FIT2102 Haskell Type Classes | Emulisy's blog</title><meta name="author" content="Emulisy"><meta name="copyright" content="Emulisy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="A FIT2102 study guide to Haskell type classes, their operations, type signatures, laws, and small runnable examples.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FIT2102 Haskell Type Classes">
+<meta property="og:url" content="https://emulisy.github.io/2026/10/17/FIT2102-Haskell-Type-classes/index.html">
+<meta property="og:site_name" content="Emulisy&#39;s blog">
+<meta property="og:description" content="A FIT2102 study guide to Haskell type classes, their operations, type signatures, laws, and small runnable examples.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://emulisy.github.io/img/post-bg3.webp">
+<meta property="article:published_time" content="2026-10-17T15:25:53.000Z">
+<meta property="article:modified_time" content="2026-10-17T15:33:22.778Z">
+<meta property="article:author" content="Emulisy">
+<meta property="article:tag" content="English">
+<meta property="article:tag" content="编程">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="FIT2102">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://emulisy.github.io/img/post-bg3.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "FIT2102 Haskell Type Classes",
+  "url": "https://emulisy.github.io/2026/10/17/FIT2102-Haskell-Type-classes/",
+  "image": "https://emulisy.github.io/img/post-bg3.webp",
+  "datePublished": "2026-10-17T15:25:53.000Z",
+  "dateModified": "2026-10-17T15:33:22.778Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Emulisy",
+      "url": "https://emulisy.github.io/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.webp"><link rel="canonical" href="https://emulisy.github.io/2026/10/17/FIT2102-Haskell-Type-classes/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'FIT2102 Haskell Type Classes',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/modify.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="load-page" id="loading-box"><style>* { box-sizing: border-box; margin:0; padding:0; }
+
+.load-page {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    opacity: 1;
+}
+
+.load-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 3rem;
+    width: 200px;
+}
+
+.load-1 {
+    display: flex;
+    gap: 2rem;
+    position: relative;
+}
+
+#heart-wrapper { transform: rotate(-135deg) scale(0.9) translateY(0.4rem); }
+
+#heart {
+    position: relative;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: white;
+    transform-origin: center;
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+#heart::before, #heart::after {
+    content: "";
+    position: absolute;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: white;
+    border-radius: 50%;
+}
+
+#heart::before { top: 0.9rem; left: 0; }
+#heart::after { top: 0; left: 0.9rem; }
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#x {
+    width: 3rem;
+    height: 3rem;
+    position: relative;
+    transition: transform 0.6s ease-in-out;
+}
+
+#rect1, #rect2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3.2rem;
+    height: 0.8rem;
+    background: white;
+    transform-origin: center center;
+}
+
+#rect1 { transform: translate(-50%, -50%) rotate(45deg); border-radius:1rem; width:3.5rem; }
+#rect2 { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.load-2 {
+    position: absolute;
+    bottom: 0;
+    height: 0.7rem;
+    background: white;
+    animation: load2 0.3s linear forwards;
+    transition: height 0.3s ease-in, width 0.4s ease-in;
+    transform-origin: center right;
+}
+
+@keyframes load2 {
+    0% { transform: translateX(-15rem); width:0; }
+    40% { transform: translateX(-7rem); width:14rem; }
+    70% { transform: translateX(-3rem); width:10rem; }
+    100% { transform: translateX(0); width:6rem; }
+}
+.load-rect-2 { position:fixed; bottom:0; height:0; width:100vw; background:white; z-index:10000; transition: height 0.15s ease-in; }
+</style><div class="load-container"><div class="load-1"><div id="heart-wrapper"><div id="heart"></div></div><div id="x"><div id="rect1"></div><div id="rect2"></div></div></div><div class="load-2"></div></div></div><div class="load-rect-2"><script>(function(){
+    const startTime = Date.now();
+    let i = 0;
+    const $loadingBox = document.getElementById("loading-box");
+    const rect1 = document.querySelector(".load-2");
+    const rect2 = document.querySelector(".load-rect-2");
+
+    rect1.addEventListener("animationend", () => {
+        rect1.style.animation = "none";
+        rect1.style.width = "5.5rem"
+    })
+
+    function rotateX() {
+        const xbox = document.querySelector("#x");
+        if(xbox){ i++; xbox.style.transform = `rotate(${i*45}deg)`; }
+    }
+
+    function loadComplete() { //animation when loading is completed
+        rect1.style.width = "10rem";
+        setTimeout(() => {
+            rect1.style.height = "100vh";
+        }, 350);
+        setTimeout(() => {
+            rect2.style.height = "100vh";
+        }, 700);
+        setTimeout(() => {
+            if ($loadingBox) {
+                $loadingBox.style.display = "none";
+            }
+            if (rect2) {
+                rect2.style.top = "0";
+                rect2.style.height = "0";
+            }
+        }, 1000)
+    }
+
+    window.addEventListener("DOMContentLoaded", ()=>{
+        const timePassed = Date.now() - startTime;
+        const minDisplay = 2000;  // minimum loading time
+        const timeRemaining = Math.max(0, minDisplay - timePassed);
+        setTimeout(loadComplete, timeRemaining);
+    });
+
+    setInterval(rotateX, 1000);
+
+    // PJAX support
+    if(!window.theme || !theme.pjax || !theme.pjax.enable){
+        if(window.btf){
+            btf.addGlobalFn("pjaxSend",()=>{ $loadingBox.style.display="flex"; $loadingBox.style.opacity="1"; },"preloader_init");
+            btf.addGlobalFn("pjaxComplete",()=>{
+                $loadingBox.style.opacity="0";
+                setTimeout(()=>{ $loadingBox.style.display="none"; }, 200);
+            },"preloader_end");
+        }
+    }
+})();</script></div><div id="web_bg" style="background-image: url(/img/home-bg.webp);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/favicon.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://fuminori-matsumoto-music-library.netlify.app/"><i class="fa-fw fas fa-music"></i><span> music</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://taskly-gray-sigma.vercel.app/"><i class="fa-fw fa-solid fa-list-check"></i><span> task management</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://github.com/Emulisy/Ticket-to-Ride-Game-Java-Swing"><i class="fa-fw fa-solid fa-train"></i><span> Ticket to Ride</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/post-bg3.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Emulisy's blog</span></a><a class="nav-page-title" href="/"><span class="site-name">FIT2102 Haskell Type Classes</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://fuminori-matsumoto-music-library.netlify.app/"><i class="fa-fw fas fa-music"></i><span> music</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://taskly-gray-sigma.vercel.app/"><i class="fa-fw fa-solid fa-list-check"></i><span> task management</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://github.com/Emulisy/Ticket-to-Ride-Game-Java-Swing"><i class="fa-fw fa-solid fa-train"></i><span> Ticket to Ride</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">FIT2102 Haskell Type Classes</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-10-17T15:25:53.000Z" title="发表于 2026-10-17 23:25:53">2026-10-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-10-17T15:33:22.778Z" title="更新于 2026-10-17 23:33:22">2026-10-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2-tech-blog/">技术博客(tech blog)</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>30分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>Haskell operators become much easier to read when we know which type class they belong to. This guide collects the common type classes used when studying FIT2102, explains what their operations mean, and gives small examples to try in GHCi. The examples target GHC 9.10.3 with <code>base-4.20.2.0</code>.</p>
+<p>The focus is on <code>Eq</code>, <code>Ord</code>, <code>Show</code>, <code>Read</code>, <code>Enum</code>, <code>Bounded</code>, the numeric classes, <code>Semigroup</code>, <code>Monoid</code>, <code>Functor</code>, <code>Applicative</code>, <code>Alternative</code>, <code>Foldable</code>, <code>Traversable</code>, and <code>Monad</code>. There are also short sections on <code>MonadFail</code>, <code>MonadPlus</code>, and <code>Bifunctor</code>. Haskell libraries can define further classes, so this is a reference for these core classes rather than an inventory of every class in the ecosystem.</p>
+<span id="more"></span>
+
+<h2 id="1-What-is-a-type-class"><a href="#1-What-is-a-type-class" class="headerlink" title="1. What is a type class?"></a>1. What is a type class?</h2><p>A <strong>type class</strong> describes a set of operations. An <strong>instance</strong> says how a particular type implements those operations.</p>
+<p>For example, <code>Eq</code> provides equality testing. Both <code>Int</code> and <code>String</code> have <code>Eq</code> instances, so we can compare two integers or two strings:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">3</span> == <span class="number">3</span>             <span class="comment">-- True</span></span><br><span class="line"><span class="string">&quot;hello&quot;</span> == <span class="string">&quot;world&quot;</span> <span class="comment">-- False</span></span><br></pre></td></tr></table></figure>
+
+<p>Read a constrained type signature like this:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(==) :: <span class="type">Eq</span> a =&gt; a -&gt; a -&gt; <span class="type">Bool</span></span><br></pre></td></tr></table></figure>
+
+<p><code>Eq a =&gt;</code> means “the type <code>a</code> must support equality”. Both arguments have the same type <code>a</code>, and the result is a <code>Bool</code>. The <code>=&gt;</code> introduces a constraint; the <code>-&gt;</code> separates function arguments and results.</p>
+<p>We can often ask the compiler to generate instances:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">TrafficLight</span> = <span class="type">Red</span> | <span class="type">Amber</span> | <span class="type">Green</span></span></span><br><span class="line">  <span class="keyword">deriving</span> (<span class="type">Eq</span>, <span class="type">Ord</span>, <span class="type">Show</span>, <span class="type">Read</span>, <span class="type">Enum</span>, <span class="type">Bounded</span>)</span><br><span class="line"></span><br><span class="line"><span class="type">Red</span> == <span class="type">Red</span>              <span class="comment">-- True</span></span><br><span class="line"><span class="type">Red</span> &lt; <span class="type">Green</span>             <span class="comment">-- True: derived ordering follows constructor order</span></span><br><span class="line"><span class="title">show</span> <span class="type">Amber</span>              <span class="comment">-- &quot;Amber&quot;</span></span><br><span class="line"><span class="title">read</span> <span class="string">&quot;Green&quot;</span> :: <span class="type">TrafficLight</span> <span class="comment">-- Green</span></span><br></pre></td></tr></table></figure>
+
+<p><code>Functor f</code> is slightly different from <code>Eq a</code>: <code>f</code> takes a type parameter. For example, <code>Maybe</code> is a <code>Functor</code>, while <code>Maybe Int</code> is a complete type containing integer values.</p>
+<p>This use of classes, instances, constraints, and superclasses is explained in the <a target="_blank" rel="noopener" href="https://www.haskell.org/tutorial/classes.html">Haskell introduction to type classes</a>.</p>
+<h3 id="The-main-relationships"><a href="#The-main-relationships" class="headerlink" title="The main relationships"></a>The main relationships</h3><p>In this table, “requires” lists the direct superclass constraints in modern Haskell. It means that an instance of the class must also have those superclass instances.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Requires</th>
+<th>Main idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ord a</code></td>
+<td><code>Eq a</code></td>
+<td>Compare and order values</td>
+</tr>
+<tr>
+<td><code>Monoid a</code></td>
+<td><code>Semigroup a</code></td>
+<td>Combine values, including an identity</td>
+</tr>
+<tr>
+<td><code>Applicative f</code></td>
+<td><code>Functor f</code></td>
+<td>Apply functions within a context</td>
+</tr>
+<tr>
+<td><code>Alternative f</code></td>
+<td><code>Applicative f</code></td>
+<td>Represent failure and combine alternatives</td>
+</tr>
+<tr>
+<td><code>Monad m</code></td>
+<td><code>Applicative m</code></td>
+<td>Choose the next computation using an earlier result</td>
+</tr>
+<tr>
+<td><code>MonadFail m</code></td>
+<td><code>Monad m</code></td>
+<td>Handle failed patterns in <code>do</code> notation</td>
+</tr>
+<tr>
+<td><code>MonadPlus m</code></td>
+<td><code>Monad m</code>, <code>Alternative m</code></td>
+<td>Monadic failure and choice</td>
+</tr>
+<tr>
+<td><code>Traversable t</code></td>
+<td><code>Functor t</code>, <code>Foldable t</code></td>
+<td>Visit elements and collect effects</td>
+</tr>
+</tbody></table>
+<p><code>Foldable</code> does not require <code>Functor</code>. <code>Alternative</code> does not require <code>Monad</code>. <code>Semigroup</code> combines values such as strings, while <code>Applicative</code> combines computations such as parsers.</p>
+<h2 id="2-Comparing-displaying-and-enumerating-values"><a href="#2-Comparing-displaying-and-enumerating-values" class="headerlink" title="2. Comparing, displaying, and enumerating values"></a>2. Comparing, displaying, and enumerating values</h2><h3 id="Eq-equality"><a href="#Eq-equality" class="headerlink" title="Eq: equality"></a>Eq: equality</h3><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>==</code></td>
+<td>Test equality</td>
+<td><code>3 == 3</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>/=</code></td>
+<td>Test inequality</td>
+<td><code>&#39;a&#39; /= &#39;b&#39;</code> → <code>True</code></td>
+</tr>
+</tbody></table>
+<p>A normal instance only needs to implement one of these methods because the other has a default definition.</p>
+<h3 id="Ord-ordering"><a href="#Ord-ordering" class="headerlink" title="Ord: ordering"></a>Ord: ordering</h3><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>compare</code></td>
+<td>Return <code>LT</code>, <code>EQ</code>, or <code>GT</code></td>
+<td><code>compare 2 5</code> → <code>LT</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+<td>Test ordering</td>
+<td><code>2 &lt; 5</code> → <code>True</code>; <code>5 &gt;= 5</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>min</code></td>
+<td>Choose the smaller of two values</td>
+<td><code>min 2 5</code> → <code>2</code></td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td>Choose the larger of two values</td>
+<td><code>max 2 5</code> → <code>5</code></td>
+</tr>
+</tbody></table>
+<p><code>min</code> and <code>max</code> take two values. Later, <code>minimum</code> and <code>maximum</code> will inspect a whole structure.</p>
+<h3 id="Show-and-Read-values-and-text"><a href="#Show-and-Read-values-and-text" class="headerlink" title="Show and Read: values and text"></a>Show and Read: values and text</h3><p><code>Show</code> renders a value as a Haskell-style string. <code>Read</code> parses that representation back into a value. The functions most often used are <code>show</code> and <code>read</code>, but <code>read</code> is a helper built on the <code>Read</code> methods.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>show</code></td>
+<td><code>Show</code> method</td>
+<td>Render a value</td>
+<td><code>show (Just 3)</code> → <code>&quot;Just 3&quot;</code></td>
+</tr>
+<tr>
+<td><code>showsPrec</code></td>
+<td><code>Show</code> method</td>
+<td>Render with a precedence, appending to a string</td>
+<td><code>showsPrec 0 (Just 3) &quot;!&quot;</code> → <code>&quot;Just 3!&quot;</code></td>
+</tr>
+<tr>
+<td><code>showList</code></td>
+<td><code>Show</code> method</td>
+<td>Render a list, appending to a string</td>
+<td><code>showList [1,2] &quot;!&quot;</code> → <code>&quot;[1,2]!&quot;</code></td>
+</tr>
+<tr>
+<td><code>readsPrec</code></td>
+<td><code>Read</code> method</td>
+<td>Parse with a precedence; retain unconsumed input</td>
+<td><code>readsPrec 0 &quot;12 rest&quot; :: [(Int,String)]</code> → <code>[(12,&quot; rest&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>readList</code></td>
+<td><code>Read</code> method</td>
+<td>Parse a list representation</td>
+<td><code>readList &quot;[1,2]rest&quot; :: [([Int],String)]</code> → <code>[([1,2],&quot;rest&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>Helper</td>
+<td>Parse one complete value; invalid input causes an error</td>
+<td><code>read &quot;42&quot; :: Int</code> → <code>42</code></td>
+</tr>
+<tr>
+<td><code>reads</code></td>
+<td>Helper</td>
+<td>Use <code>readsPrec 0</code></td>
+<td><code>reads &quot;42x&quot; :: [(Int,String)]</code> → <code>[(42,&quot;x&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>readMaybe</code></td>
+<td>Helper from <code>Text.Read</code></td>
+<td>Parse safely into <code>Maybe</code></td>
+<td><code>readMaybe &quot;oops&quot; :: Maybe Int</code> → <code>Nothing</code></td>
+</tr>
+</tbody></table>
+<p>GHC’s <code>Read</code> also has the parser-based methods <code>readPrec</code> and <code>readListPrec</code>, exported by <code>Text.Read</code>. For example, <code>readPrec_to_S (readPrec :: ReadPrec Int) 0 &quot;12&quot;</code> produces <code>[(12,&quot;&quot;)]</code>; using <code>readListPrec :: ReadPrec [Int]</code> on <code>&quot;[1,2]&quot;</code> produces <code>[([1,2],&quot;&quot;)]</code>. These are mainly useful when implementing instances. See the <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Text-Show.html">Show documentation</a> and <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Text-Read.html">Text.Read documentation</a>.</p>
+<h3 id="Enum-and-Bounded-stepping-and-endpoints"><a href="#Enum-and-Bounded-stepping-and-endpoints" class="headerlink" title="Enum and Bounded: stepping and endpoints"></a>Enum and Bounded: stepping and endpoints</h3><p><code>Enum</code> supports stepping through values. <code>Bounded</code> supplies a lowest and highest value; it does not by itself provide enumeration or ordering.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Enum</code></td>
+<td><code>succ</code>, <code>pred</code></td>
+<td>Next or previous value</td>
+<td><code>succ &#39;a&#39;</code> → <code>&#39;b&#39;</code>; <code>pred &#39;b&#39;</code> → <code>&#39;a&#39;</code></td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td><code>toEnum</code>, <code>fromEnum</code></td>
+<td>Convert to or from an <code>Int</code> index</td>
+<td><code>toEnum 1 :: Bool</code> → <code>True</code>; <code>fromEnum True</code> → <code>1</code></td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td><code>enumFrom</code></td>
+<td>Enumerate from a start</td>
+<td><code>take 3 (enumFrom 2)</code> → <code>[2,3,4]</code></td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td><code>enumFromThen</code></td>
+<td>Enumerate with a step</td>
+<td><code>take 3 (enumFromThen 1 3)</code> → <code>[1,3,5]</code></td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td><code>enumFromTo</code></td>
+<td>Enumerate through an endpoint</td>
+<td><code>enumFromTo 1 3</code> → <code>[1,2,3]</code></td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td><code>enumFromThenTo</code></td>
+<td>Enumerate with a step and endpoint</td>
+<td><code>enumFromThenTo 1 3 7</code> → <code>[1,3,5,7]</code></td>
+</tr>
+<tr>
+<td><code>Bounded</code></td>
+<td><code>minBound</code>, <code>maxBound</code></td>
+<td>The type’s bounds</td>
+<td><code>minBound :: Bool</code> → <code>False</code>; <code>maxBound :: Bool</code> → <code>True</code></td>
+</tr>
+</tbody></table>
+<p>Range syntax is shorthand: <code>[1..3]</code> uses <code>enumFromTo</code>, and <code>[1,3..7]</code> uses <code>enumFromThenTo</code>. Operations such as <code>succ True</code> or <code>toEnum 2 :: Bool</code> are outside the instance’s valid range and fail. <code>Integer</code> is unbounded, so it has no <code>Bounded</code> instance.</p>
+<h2 id="3-Numeric-type-classes"><a href="#3-Numeric-type-classes" class="headerlink" title="3. Numeric type classes"></a>3. Numeric type classes</h2><p>Different numeric constraints permit different operations. <code>Int</code> and <code>Integer</code> support integral division; <code>Double</code> supports fractional division and floating-point functions.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Direct superclasses</th>
+<th>Meaning</th>
+<th>Simple example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Num a</code></td>
+<td>None</td>
+<td>Basic arithmetic</td>
+<td><code>(2 + 3) :: Int</code> → <code>5</code></td>
+</tr>
+<tr>
+<td><code>Real a</code></td>
+<td><code>Num a</code>, <code>Ord a</code></td>
+<td>Convert an ordered number to a rational</td>
+<td><code>toRational (3 :: Int)</code> → <code>3 % 1</code></td>
+</tr>
+<tr>
+<td><code>Integral a</code></td>
+<td><code>Real a</code>, <code>Enum a</code></td>
+<td>Whole numbers and integer division</td>
+<td><code>div 7 2</code> → <code>3</code></td>
+</tr>
+<tr>
+<td><code>Fractional a</code></td>
+<td><code>Num a</code></td>
+<td>Fractional division</td>
+<td><code>(7 / 2) :: Double</code> → <code>3.5</code></td>
+</tr>
+<tr>
+<td><code>Floating a</code></td>
+<td><code>Fractional a</code></td>
+<td>Exponentials, roots, and trigonometry</td>
+<td><code>sqrt 9 :: Double</code> → <code>3.0</code></td>
+</tr>
+<tr>
+<td><code>RealFrac a</code></td>
+<td><code>Real a</code>, <code>Fractional a</code></td>
+<td>Split or round a real fractional value</td>
+<td><code>floor (3.8 :: Double)</code> → <code>3</code></td>
+</tr>
+<tr>
+<td><code>RealFloat a</code></td>
+<td><code>RealFrac a</code>, <code>Floating a</code></td>
+<td>Inspect floating-point representation</td>
+<td><code>isNaN (0 / 0 :: Double)</code> → <code>True</code></td>
+</tr>
+</tbody></table>
+<p><code>Num</code> does <strong>not</strong> require <code>Eq</code> or <code>Show</code> in modern Haskell. Numeric superclass relationships and the distinction between the classes are documented in <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Prelude.html">Prelude</a>.</p>
+<h3 id="Basic-arithmetic-and-division"><a href="#Basic-arithmetic-and-division" class="headerlink" title="Basic arithmetic and division"></a>Basic arithmetic and division</h3><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Operations</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Num</code></td>
+<td><code>+</code>, <code>-</code>, <code>*</code></td>
+<td>Add, subtract, multiply</td>
+<td><code>2 + 3</code> → <code>5</code>; <code>5 - 2</code> → <code>3</code>; <code>2 * 3</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><code>Num</code></td>
+<td><code>negate</code>, <code>abs</code>, <code>signum</code></td>
+<td>Negation, magnitude, sign</td>
+<td><code>negate 3</code> → <code>-3</code>; <code>abs (-3)</code> → <code>3</code>; <code>signum (-3)</code> → <code>-1</code></td>
+</tr>
+<tr>
+<td><code>Num</code></td>
+<td><code>fromInteger</code></td>
+<td>Convert an <code>Integer</code>; also interprets integer literals</td>
+<td><code>fromInteger 3 :: Double</code> → <code>3.0</code></td>
+</tr>
+<tr>
+<td><code>Real</code></td>
+<td><code>toRational</code></td>
+<td>Convert to an exact rational representation</td>
+<td><code>toRational (0.5 :: Double)</code> → <code>1 % 2</code></td>
+</tr>
+<tr>
+<td><code>Integral</code></td>
+<td><code>quot</code>, <code>rem</code></td>
+<td>Quotient truncated toward zero and its remainder</td>
+<td><code>quot (-7) 3</code> → <code>-2</code>; <code>rem (-7) 3</code> → <code>-1</code></td>
+</tr>
+<tr>
+<td><code>Integral</code></td>
+<td><code>div</code>, <code>mod</code></td>
+<td>Quotient rounded toward negative infinity and its remainder</td>
+<td><code>div (-7) 3</code> → <code>-3</code>; <code>mod (-7) 3</code> → <code>2</code></td>
+</tr>
+<tr>
+<td><code>Integral</code></td>
+<td><code>quotRem</code>, <code>divMod</code></td>
+<td>Compute both results together</td>
+<td><code>quotRem (-7) 3</code> → <code>(-2,-1)</code>; <code>divMod (-7) 3</code> → <code>(-3,2)</code></td>
+</tr>
+<tr>
+<td><code>Integral</code></td>
+<td><code>toInteger</code></td>
+<td>Convert to an arbitrary-precision integer</td>
+<td><code>toInteger (3 :: Int)</code> → <code>3</code></td>
+</tr>
+<tr>
+<td><code>Fractional</code></td>
+<td><code>/</code>, <code>recip</code></td>
+<td>Division and reciprocal</td>
+<td><code>7 / 2</code> → <code>3.5</code>; <code>recip 4</code> → <code>0.25</code></td>
+</tr>
+<tr>
+<td><code>Fractional</code></td>
+<td><code>fromRational</code></td>
+<td>Convert a rational; also interprets fractional literals</td>
+<td><code>fromRational (1 % 2) :: Double</code> → <code>0.5</code></td>
+</tr>
+</tbody></table>
+<p>Use <code>import Data.Ratio ((%))</code> for rational literals. <code>fromIntegral</code> is a helper with type <code>(Integral a, Num b) =&gt; a -&gt; b</code>; for example, <code>fromIntegral (3 :: Int) :: Double</code> gives <code>3.0</code>.</p>
+<h3 id="Floating-RealFrac-and-RealFloat-operations"><a href="#Floating-RealFrac-and-RealFloat-operations" class="headerlink" title="Floating, RealFrac, and RealFloat operations"></a>Floating, RealFrac, and RealFloat operations</h3><p>These methods are less central to parser exercises, but complete the numeric reference. Floating-point answers can contain small rounding errors.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Operations</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Floating</code></td>
+<td><code>pi</code></td>
+<td>Circle constant</td>
+<td><code>pi :: Double</code> → approximately <code>3.14159</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>exp</code>, <code>log</code></td>
+<td>Exponential and natural logarithm</td>
+<td><code>exp 0</code> → <code>1.0</code>; <code>log 1</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>sqrt</code>, <code>**</code>, <code>logBase</code></td>
+<td>Root, floating power, logarithm in a chosen base</td>
+<td><code>sqrt 9</code> → <code>3.0</code>; <code>2 ** 3</code> → <code>8.0</code>; <code>logBase 2 8</code> → <code>3.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>sin</code>, <code>cos</code>, <code>tan</code></td>
+<td>Trigonometry in radians</td>
+<td><code>sin 0</code> → <code>0.0</code>; <code>cos 0</code> → <code>1.0</code>; <code>tan 0</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>asin</code>, <code>acos</code>, <code>atan</code></td>
+<td>Inverse trigonometry</td>
+<td><code>asin 0</code> → <code>0.0</code>; <code>acos 1</code> → <code>0.0</code>; <code>atan 0</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>sinh</code>, <code>cosh</code>, <code>tanh</code></td>
+<td>Hyperbolic functions</td>
+<td><code>sinh 0</code> → <code>0.0</code>; <code>cosh 0</code> → <code>1.0</code>; <code>tanh 0</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>asinh</code>, <code>acosh</code>, <code>atanh</code></td>
+<td>Inverse hyperbolic functions</td>
+<td><code>asinh 0</code> → <code>0.0</code>; <code>acosh 1</code> → <code>0.0</code>; <code>atanh 0</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>log1p</code>, <code>expm1</code></td>
+<td>Numerically stable versions of <code>log (1+x)</code> and <code>exp x - 1</code></td>
+<td><code>log1p 0</code> → <code>0.0</code>; <code>expm1 0</code> → <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>Floating</code></td>
+<td><code>log1pexp</code>, <code>log1mexp</code></td>
+<td>Stable versions of <code>log (1 + exp x)</code> and <code>log (1 - exp x)</code></td>
+<td><code>log1pexp 0</code> → approximately <code>0.693147</code>; <code>log1mexp (-1)</code> → approximately <code>-0.458675</code></td>
+</tr>
+<tr>
+<td><code>RealFrac</code></td>
+<td><code>properFraction</code></td>
+<td>Split into a truncated integral part and fractional remainder</td>
+<td><code>properFraction (3.5 :: Double) :: (Int,Double)</code> → <code>(3,0.5)</code></td>
+</tr>
+<tr>
+<td><code>RealFrac</code></td>
+<td><code>truncate</code>, <code>round</code></td>
+<td>Truncate toward zero; round to nearest with ties to even</td>
+<td><code>truncate (-3.8)</code> → <code>-3</code>; <code>round 2.5</code> → <code>2</code>; <code>round 3.5</code> → <code>4</code></td>
+</tr>
+<tr>
+<td><code>RealFrac</code></td>
+<td><code>ceiling</code>, <code>floor</code></td>
+<td>Round toward positive or negative infinity</td>
+<td><code>ceiling (-3.8)</code> → <code>-3</code>; <code>floor (-3.8)</code> → <code>-4</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>floatRadix</code>, <code>floatDigits</code>, <code>floatRange</code></td>
+<td>Radix, precision, and exponent range</td>
+<td>For <code>Double</code>: <code>floatRadix 0</code> → <code>2</code>, <code>floatDigits 0</code> → <code>53</code>, <code>floatRange 0</code> → <code>(-1021,1024)</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>decodeFloat</code>, <code>encodeFloat</code></td>
+<td>Decompose or construct a value as an integer significand times a radix power</td>
+<td><code>decodeFloat (1 :: Double)</code> → <code>(4503599627370496,-52)</code>; <code>encodeFloat 3 0 :: Double</code> → <code>3.0</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>exponent</code>, <code>significand</code></td>
+<td>Normalized exponent and significand</td>
+<td><code>exponent (8 :: Double)</code> → <code>4</code>; <code>significand (8 :: Double)</code> → <code>0.5</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>scaleFloat</code></td>
+<td>Multiply by a radix power</td>
+<td><code>scaleFloat 2 (3 :: Double)</code> → <code>12.0</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>isNaN</code>, <code>isInfinite</code></td>
+<td>Test special values</td>
+<td><code>isNaN (0/0 :: Double)</code> → <code>True</code>; <code>isInfinite (1/0 :: Double)</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>isDenormalized</code>, <code>isNegativeZero</code>, <code>isIEEE</code></td>
+<td>Inspect representation properties</td>
+<td><code>isDenormalized (1 :: Double)</code> → <code>False</code>; <code>isNegativeZero (-0.0 :: Double)</code> → <code>True</code>; <code>isIEEE (0 :: Double)</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>RealFloat</code></td>
+<td><code>atan2</code></td>
+<td>Angle using both coordinates, in radians</td>
+<td><code>atan2 0 1 :: Double</code> → <code>0.0</code></td>
+</tr>
+</tbody></table>
+<p>The representation examples assume the usual IEEE binary64 <code>Double</code>. The four <code>log1p</code>&#x2F;<code>expm1</code>-family methods are available from <code>GHC.Float</code> in the GHC&#x2F;base version used here, rather than through the default <code>Prelude</code> import. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/GHC-Float.html">GHC.Float</a>.</p>
+<p><code>^</code> and <code>^^</code> are helpers, whereas <code>**</code> is a <code>Floating</code> method: <code>2 ^ 3</code> gives <code>8</code>, <code>(2 ^^ (-1)) :: Double</code> gives <code>0.5</code>, and <code>2 ** 0.5</code> gives an approximation to the square root of two.</p>
+<h2 id="4-Semigroup-and-Monoid-combining-values"><a href="#4-Semigroup-and-Monoid-combining-values" class="headerlink" title="4. Semigroup and Monoid: combining values"></a>4. Semigroup and Monoid: combining values</h2><p>A <code>Semigroup</code> supplies an associative combining operation. A <code>Monoid</code> adds an identity value.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Class</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;&gt;</code></td>
+<td><code>Semigroup</code></td>
+<td>Combine two values</td>
+<td><code>&quot;Hi&quot; &lt;&gt; &quot;!&quot;</code> → <code>&quot;Hi!&quot;</code></td>
+</tr>
+<tr>
+<td><code>sconcat</code></td>
+<td><code>Semigroup</code></td>
+<td>Combine a nonempty list</td>
+<td>&#96;sconcat (“A” :</td>
+</tr>
+<tr>
+<td><code>stimes</code></td>
+<td><code>Semigroup</code></td>
+<td>Repeat combination a positive number of times</td>
+<td><code>stimes 3 &quot;ha&quot;</code> → <code>&quot;hahaha&quot;</code></td>
+</tr>
+<tr>
+<td><code>mempty</code></td>
+<td><code>Monoid</code></td>
+<td>Identity value</td>
+<td><code>mempty :: String</code> → <code>&quot;&quot;</code></td>
+</tr>
+<tr>
+<td><code>mappend</code></td>
+<td><code>Monoid</code></td>
+<td>Combine, with the same meaning as <code>&lt;&gt;</code></td>
+<td><code>mappend &quot;Hi&quot; &quot;!&quot;</code> → <code>&quot;Hi!&quot;</code></td>
+</tr>
+<tr>
+<td><code>mconcat</code></td>
+<td><code>Monoid</code></td>
+<td>Combine a list, including an empty one</td>
+<td><code>mconcat [&quot;A&quot;,&quot;B&quot;,&quot;C&quot;]</code> → <code>&quot;ABC&quot;</code></td>
+</tr>
+</tbody></table>
+<p>For <code>sconcat</code>, import <code>Data.List.NonEmpty (NonEmpty(..))</code>. Import <code>sconcat</code> and <code>stimes</code> from <code>Data.Semigroup</code>. General <code>stimes</code> only guarantees positive multipliers; some instances support zero as well.</p>
+<p>Numbers have several possible combining operations. Wrappers make the choice explicit:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> Data.Monoid (<span class="type">Sum(..)</span>, <span class="type">Product(..)</span>, <span class="type">All(..)</span>, <span class="type">Any(..)</span>)</span><br><span class="line"></span><br><span class="line"><span class="title">getSum</span> (<span class="type">Sum</span> <span class="number">2</span> &lt;&gt; <span class="type">Sum</span> <span class="number">3</span>)         <span class="comment">-- 5</span></span><br><span class="line"><span class="title">getProduct</span> (<span class="type">Product</span> <span class="number">2</span> &lt;&gt; <span class="type">Product</span> <span class="number">3</span>) <span class="comment">-- 6</span></span><br><span class="line"><span class="title">getAll</span> (<span class="type">All</span> <span class="type">True</span> &lt;&gt; <span class="type">All</span> <span class="type">False</span>)  <span class="comment">-- False</span></span><br><span class="line"><span class="title">getAny</span> (<span class="type">Any</span> <span class="type">True</span> &lt;&gt; <span class="type">Any</span> <span class="type">False</span>)  <span class="comment">-- True</span></span><br><span class="line"></span><br><span class="line"><span class="title">mempty</span> :: <span class="type">Sum</span> <span class="type">Int</span>      <span class="comment">-- Sum &#123;getSum = 0&#125;</span></span><br><span class="line"><span class="title">mempty</span> :: <span class="type">Product</span> <span class="type">Int</span>  <span class="comment">-- Product &#123;getProduct = 1&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>The laws explain what a lawful instance should do:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- Semigroup: associativity</span></span><br><span class="line">(x &lt;&gt; y) &lt;&gt; z = x &lt;&gt; (y &lt;&gt; z)</span><br><span class="line"></span><br><span class="line"><span class="comment">-- Monoid: identity</span></span><br><span class="line"><span class="title">mempty</span> &lt;&gt; x = x</span><br><span class="line"><span class="title">x</span> &lt;&gt; mempty = x</span><br></pre></td></tr></table></figure>
+
+<p>These are mathematical equations, not definitions to paste into a program. The <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Semigroup.html">Semigroup</a> and <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Monoid.html">Monoid</a> documentation gives the full contracts.</p>
+<h2 id="5-Functor-mapping-a-function"><a href="#5-Functor-mapping-a-function" class="headerlink" title="5. Functor: mapping a function"></a>5. Functor: mapping a function</h2><p>A <code>Functor</code> lets us change the values in a structure or computation while preserving its context. For <code>Maybe</code>, mapping changes a <code>Just</code> value and leaves <code>Nothing</code> as <code>Nothing</code>.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fmap</span> :: <span class="type">Functor</span> f =&gt; (a -&gt; b) -&gt; f a -&gt; f b</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fmap</code></td>
+<td>Method</td>
+<td>Map a function</td>
+<td><code>fmap (+3) (Just 2)</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>&lt;$</code></td>
+<td>Method</td>
+<td>Replace mapped values with one fixed value</td>
+<td><code>0 &lt;$ [1,2,3]</code> → <code>[0,0,0]</code></td>
+</tr>
+<tr>
+<td><code>&lt;$&gt;</code></td>
+<td>Helper</td>
+<td>Infix <code>fmap</code>; function on the left</td>
+<td><code>(+3) &lt;$&gt; Just 2</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>&lt;&amp;&gt;</code></td>
+<td>Helper</td>
+<td>Flipped <code>fmap</code>; function on the right</td>
+<td><code>Just 2 &lt;&amp;&gt; (+3)</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>$&gt;</code></td>
+<td>Helper</td>
+<td>Flipped <code>&lt;$</code></td>
+<td><code>Just 2 $&gt; &quot;ok&quot;</code> → <code>Just &quot;ok&quot;</code></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>Helper</td>
+<td>Replace mapped values with <code>()</code></td>
+<td><code>void (Just 2)</code> → <code>Just ()</code></td>
+</tr>
+</tbody></table>
+<p>The helpers above come from <code>Data.Functor</code>; <code>&lt;$&gt;</code> is also in <code>Prelude</code>.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fmap</span> (+<span class="number">3</span>) <span class="type">Nothing</span>            <span class="comment">-- Nothing</span></span><br><span class="line"><span class="title">fmap</span> (+<span class="number">3</span>) [<span class="number">1</span>,<span class="number">2</span>]             <span class="comment">-- [4,5]</span></span><br><span class="line"><span class="title">fmap</span> (+<span class="number">3</span>) (<span class="type">Right</span> <span class="number">2</span>) :: <span class="type">Either</span> <span class="type">String</span> <span class="type">Int</span> <span class="comment">-- Right 5</span></span><br><span class="line"><span class="title">fmap</span> (+<span class="number">3</span>) (<span class="type">Left</span> <span class="string">&quot;bad&quot;</span>) :: <span class="type">Either</span> <span class="type">String</span> <span class="type">Int</span> <span class="comment">-- Left &quot;bad&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>For pairs, <code>fmap</code> changes only the second component: <code>fmap (+1) (&quot;score&quot;, 2)</code> produces <code>(&quot;score&quot;,3)</code>.</p>
+<p>Functor laws:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fmap</span> id x = x</span><br><span class="line"><span class="title">fmap</span> (g . h) x = (fmap g . fmap h) x</span><br></pre></td></tr></table></figure>
+
+<p>These laws rule out a mapping operation that unexpectedly changes the structure. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Functor.html">Data.Functor</a>.</p>
+<h2 id="6-Applicative-applying-contextual-functions"><a href="#6-Applicative-applying-contextual-functions" class="headerlink" title="6. Applicative: applying contextual functions"></a>6. Applicative: applying contextual functions</h2><p><code>Functor</code> maps an ordinary function. <code>Applicative</code> also lets the function itself come from a context, and lets us combine computations whose structure is fixed in advance.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">pure</span>  :: <span class="type">Applicative</span> f =&gt; a -&gt; f a</span><br><span class="line">(&lt;*&gt;) :: <span class="type">Applicative</span> f =&gt; f (a -&gt; b) -&gt; f a -&gt; f b</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pure</code></td>
+<td>Introduce a value into the context</td>
+<td><code>pure 2 :: Maybe Int</code> → <code>Just 2</code></td>
+</tr>
+<tr>
+<td><code>&lt;*&gt;</code></td>
+<td>Apply a contextual function to a contextual argument</td>
+<td><code>Just (+3) &lt;*&gt; Just 2</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>liftA2</code></td>
+<td>Apply a two-argument function to two contextual values</td>
+<td><code>liftA2 (+) (Just 2) (Just 3)</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>&lt;*</code></td>
+<td>Sequence both computations; keep the left result</td>
+<td><code>Just 2 &lt;* Just 3</code> → <code>Just 2</code></td>
+</tr>
+<tr>
+<td><code>*&gt;</code></td>
+<td>Sequence both computations; keep the right result</td>
+<td><code>Just 2 *&gt; Just 3</code> → <code>Just 3</code></td>
+</tr>
+</tbody></table>
+<p>All five are <code>Applicative</code> methods in modern <code>base</code>. Import <code>liftA2</code> from <code>Control.Applicative</code>.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fmap</span> (+<span class="number">3</span>) (<span class="type">Just</span> <span class="number">2</span>)</span><br><span class="line">(+<span class="number">3</span>) &lt;$&gt; <span class="type">Just</span> <span class="number">2</span></span><br><span class="line"><span class="type">Just</span> <span class="number">2</span> &lt;&amp;&gt; (+<span class="number">3</span>)</span><br><span class="line"><span class="title">pure</span> (+<span class="number">3</span>) &lt;*&gt; <span class="type">Just</span> <span class="number">2</span></span><br><span class="line"><span class="comment">-- Each produces Just 5.</span></span><br><span class="line"></span><br><span class="line">(+) &lt;$&gt; <span class="type">Just</span> <span class="number">2</span> &lt;*&gt; <span class="type">Just</span> <span class="number">3</span> <span class="comment">-- Just 5</span></span><br><span class="line">(+) &lt;$&gt; <span class="type">Just</span> <span class="number">2</span> &lt;*&gt; <span class="type">Nothing</span> <span class="comment">-- Nothing</span></span><br></pre></td></tr></table></figure>
+
+<p>For lists, <code>&lt;*&gt;</code> produces all combinations rather than pairing by position:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[(+<span class="number">1</span>), (*<span class="number">10</span>)] &lt;*&gt; [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>]</span><br><span class="line"><span class="comment">-- [2,3,4,10,20,30]</span></span><br><span class="line"></span><br><span class="line">(,) &lt;$&gt; [<span class="number">1</span>,<span class="number">2</span>] &lt;*&gt; [<span class="string">&#x27;a&#x27;</span>,<span class="string">&#x27;b&#x27;</span>]</span><br><span class="line"><span class="comment">-- [(1,&#x27;a&#x27;),(1,&#x27;b&#x27;),(2,&#x27;a&#x27;),(2,&#x27;b&#x27;)]</span></span><br><span class="line"></span><br><span class="line"><span class="title">zipWith</span> (+) [<span class="number">1</span>,<span class="number">2</span>] [<span class="number">10</span>,<span class="number">20</span>]</span><br><span class="line"><span class="comment">-- [11,22]: positional combination instead</span></span><br></pre></td></tr></table></figure>
+
+<p><code>&lt;*</code> and <code>*&gt;</code> retain the context of both computations, including failure:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Just</span> <span class="number">2</span> &lt;* <span class="type">Nothing</span> <span class="comment">-- Nothing</span></span><br><span class="line"><span class="type">Nothing</span> *&gt; <span class="type">Just</span> <span class="number">3</span> <span class="comment">-- Nothing</span></span><br></pre></td></tr></table></figure>
+
+<p>The Applicative laws are identity, composition, homomorphism, and interchange:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">pure</span> id &lt;*&gt; v = v</span><br><span class="line"><span class="title">pure</span> (.) &lt;*&gt; u &lt;*&gt; v &lt;*&gt; w = u &lt;*&gt; (v &lt;*&gt; w)</span><br><span class="line"><span class="title">pure</span> g &lt;*&gt; pure x = pure (g x)</span><br><span class="line"><span class="title">u</span> &lt;*&gt; pure y = pure ($ y) &lt;*&gt; u</span><br></pre></td></tr></table></figure>
+
+<h2 id="7-Alternative-failure-choice-and-repetition"><a href="#7-Alternative-failure-choice-and-repetition" class="headerlink" title="7. Alternative: failure, choice, and repetition"></a>7. Alternative: failure, choice, and repetition</h2><p><code>Alternative</code> extends <code>Applicative</code> with an empty computation and a way to combine alternatives.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>empty</code></td>
+<td>No result or failure</td>
+<td><code>empty :: Maybe Int</code> → <code>Nothing</code></td>
+</tr>
+<tr>
+<td><code>&lt;|&gt;</code></td>
+<td>Combine alternatives according to the instance</td>
+<td><code>Nothing &lt;|&gt; Just 3</code> → <code>Just 3</code></td>
+</tr>
+<tr>
+<td><code>many</code></td>
+<td>Repeat zero or more times</td>
+<td><code>parse (many (is &#39;a&#39;)) &quot;aaab&quot;</code> → <code>Just (&quot;b&quot;,&quot;aaa&quot;)</code></td>
+</tr>
+<tr>
+<td><code>some</code></td>
+<td>Repeat one or more times</td>
+<td><code>parse (some (is &#39;a&#39;)) &quot;bbb&quot;</code> → <code>Nothing</code></td>
+</tr>
+</tbody></table>
+<p>These are methods from <code>Control.Applicative</code>. The parser operations in the last two rows are defined in section 12.</p>
+<p>Choice depends on the instance:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Just</span> <span class="number">2</span> &lt;|&gt; <span class="type">Just</span> <span class="number">3</span> <span class="comment">-- Just 2: first success</span></span><br><span class="line">[<span class="number">1</span>,<span class="number">2</span>] &lt;|&gt; [<span class="number">3</span>,<span class="number">4</span>]  <span class="comment">-- [1,2,3,4]: concatenate alternatives</span></span><br></pre></td></tr></table></figure>
+
+<p><code>asum</code> is a helper from <code>Data.Foldable</code> that combines alternatives:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">asum</span> [<span class="type">Nothing</span>, <span class="type">Just</span> <span class="number">2</span>, <span class="type">Just</span> <span class="number">3</span>] <span class="comment">-- Just 2</span></span><br><span class="line"><span class="title">asum</span> [[<span class="number">1</span>,<span class="number">2</span>], [<span class="number">3</span>], []]         <span class="comment">-- [1,2,3]</span></span><br></pre></td></tr></table></figure>
+
+<p>The identity and associativity laws for choice are:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">empty</span> &lt;|&gt; x = x</span><br><span class="line"><span class="title">x</span> &lt;|&gt; empty = x</span><br><span class="line">(x &lt;|&gt; y) &lt;|&gt; z = x &lt;|&gt; (y &lt;|&gt; z)</span><br></pre></td></tr></table></figure>
+
+<p>For a repeated parser to make progress, it must consume input whenever it succeeds. Repeating a parser such as <code>pure &#39;a&#39;</code>, which succeeds without consuming anything, may loop. The parser’s implementation also determines its backtracking behavior. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Control-Applicative.html">Control.Applicative</a>.</p>
+<h2 id="8-Foldable-reducing-a-structure"><a href="#8-Foldable-reducing-a-structure" class="headerlink" title="8. Foldable: reducing a structure"></a>8. Foldable: reducing a structure</h2><p><code>Foldable</code> describes structures whose elements can be consumed in a defined order. A fold may combine values, count them, or answer a question about them.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">foldr</span>   :: <span class="type">Foldable</span> t =&gt; (a -&gt; b -&gt; b) -&gt; b -&gt; t a -&gt; b</span><br><span class="line"><span class="title">foldl</span>   :: <span class="type">Foldable</span> t =&gt; (b -&gt; a -&gt; b) -&gt; b -&gt; t a -&gt; b</span><br><span class="line"><span class="title">foldMap</span> :: (<span class="type">Foldable</span> t, <span class="type">Monoid</span> m) =&gt; (a -&gt; m) -&gt; t a -&gt; m</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>foldr</code></td>
+<td>Fold with right association; element argument comes first</td>
+<td><code>foldr (-) 0 [1,2,3]</code> → <code>2</code></td>
+</tr>
+<tr>
+<td><code>foldl</code></td>
+<td>Fold with left association; accumulator comes first</td>
+<td><code>foldl (-) 0 [1,2,3]</code> → <code>-6</code></td>
+</tr>
+<tr>
+<td><code>foldl&#39;</code>, <code>foldr&#39;</code></td>
+<td>Strict-accumulator variants of the respective folds</td>
+<td><code>foldl&#39; (+) 0 [1,2,3]</code> → <code>6</code>; <code>foldr&#39; (+) 0 [1,2,3]</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><code>foldl1</code>, <code>foldr1</code></td>
+<td>Fold without an explicit initial value; require nonempty input</td>
+<td><code>foldl1 (-) [1,2,3]</code> → <code>-4</code>; <code>foldr1 (-) [1,2,3]</code> → <code>2</code></td>
+</tr>
+<tr>
+<td><code>fold</code></td>
+<td>Combine monoidal elements</td>
+<td><code>fold [&quot;A&quot;,&quot;B&quot;,&quot;C&quot;]</code> → <code>&quot;ABC&quot;</code></td>
+</tr>
+<tr>
+<td><code>foldMap</code></td>
+<td>Map to monoidal values, then combine</td>
+<td><code>foldMap show [1,2,3]</code> → <code>&quot;123&quot;</code></td>
+</tr>
+<tr>
+<td><code>foldMap&#39;</code></td>
+<td>Combine mapped monoidal values with a strict accumulator</td>
+<td><code>getSum (foldMap&#39; Sum [1,2,3])</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><code>sum</code>, <code>product</code></td>
+<td>Add or multiply elements</td>
+<td><code>sum [1,2,3]</code> → <code>6</code>; <code>product [2,3,4]</code> → <code>24</code></td>
+</tr>
+<tr>
+<td><code>length</code>, <code>null</code></td>
+<td>Count elements or test emptiness</td>
+<td><code>length (Just 5)</code> → <code>1</code>; <code>null Nothing</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>elem</code></td>
+<td>Check membership</td>
+<td><code>elem &quot;Ian&quot; [&quot;Ian&quot;,&quot;Bob&quot;]</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>maximum</code>, <code>minimum</code></td>
+<td>Greatest or smallest element; require nonempty input</td>
+<td><code>maximum [2,8,3]</code> → <code>8</code>; <code>minimum [2,8,3]</code> → <code>2</code></td>
+</tr>
+<tr>
+<td><code>toList</code></td>
+<td>Collect the elements into a list</td>
+<td><code>toList (Just 5)</code> → <code>[5]</code></td>
+</tr>
+</tbody></table>
+<p>All operations in this table are <code>Foldable</code> methods in the <code>base</code> version used here. Import <code>Data.Foldable</code> for the methods not exported by <code>Prelude</code>.</p>
+<p>The association is easier to see when expanded:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">foldr</span> (-) <span class="number">0</span> [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>]</span><br><span class="line"><span class="comment">-- 1 - (2 - (3 - 0)) = 2</span></span><br><span class="line"></span><br><span class="line"><span class="title">foldl</span> (-) <span class="number">0</span> [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>]</span><br><span class="line"><span class="comment">-- ((0 - 1) - 2) - 3 = -6</span></span><br></pre></td></tr></table></figure>
+
+<p>Right association does not mean that every <code>foldr</code> evaluates its entire input from the right. Laziness and the combining function determine what must be evaluated. For a strict running total over a large finite list, <code>foldl&#39;</code> is usually the useful choice.</p>
+<p>Useful relationships:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fold</span> xs = foldr (&lt;&gt;) mempty xs</span><br><span class="line"><span class="title">foldMap</span> g xs = foldr (\x acc -&gt; g x &lt;&gt; acc) mempty xs</span><br><span class="line"></span><br><span class="line"><span class="comment">-- For lists:</span></span><br><span class="line"><span class="title">foldMap</span> g xs = fold (map g xs)</span><br></pre></td></tr></table></figure>
+
+<p><code>Maybe</code> contains zero or one element for folding: <code>toList Nothing</code> is <code>[]</code>, and <code>sum (Just 5)</code> is <code>5</code>. Empty folds can use an identity (<code>sum []</code> is <code>0</code>), but <code>maximum []</code>, <code>minimum []</code>, <code>foldl1 []</code>, and <code>foldr1 []</code> have no such initial value and fail.</p>
+<p>See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Foldable.html">Data.Foldable</a> for methods, helper functions, and strictness details.</p>
+<h2 id="9-Traversable-collecting-effects"><a href="#9-Traversable-collecting-effects" class="headerlink" title="9. Traversable: collecting effects"></a>9. Traversable: collecting effects</h2><p><code>Traversable</code> visits the elements of a structure, performs an effectful operation at each element, and rebuilds the same shape inside the combined effect.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">traverse</span>  :: (<span class="type">Traversable</span> t, <span class="type">Applicative</span> f) =&gt; (a -&gt; f b) -&gt; t a -&gt; f (t b)</span><br><span class="line"><span class="title">sequenceA</span> :: (<span class="type">Traversable</span> t, <span class="type">Applicative</span> f) =&gt; t (f a) -&gt; f (t a)</span><br><span class="line"></span><br><span class="line"><span class="title">checkPositive</span> :: <span class="type">Int</span> -&gt; <span class="type">Maybe</span> <span class="type">Int</span></span><br><span class="line"><span class="title">checkPositive</span> x = <span class="keyword">if</span> x &gt; <span class="number">0</span> <span class="keyword">then</span> <span class="type">Just</span> x <span class="keyword">else</span> <span class="type">Nothing</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>traverse</code></td>
+<td>Apply an effectful function and collect effects</td>
+<td><code>traverse checkPositive [1,2]</code> → <code>Just [1,2]</code></td>
+</tr>
+<tr>
+<td><code>sequenceA</code></td>
+<td>Collect effects already in a structure</td>
+<td><code>sequenceA [Just 1, Just 2]</code> → <code>Just [1,2]</code></td>
+</tr>
+<tr>
+<td><code>mapM</code></td>
+<td>Monad-constrained traversal</td>
+<td><code>mapM checkPositive [1,2]</code> → <code>Just [1,2]</code></td>
+</tr>
+<tr>
+<td><code>sequence</code></td>
+<td>Monad-constrained sequencing</td>
+<td><code>sequence [Just 1, Just 2]</code> → <code>Just [1,2]</code></td>
+</tr>
+</tbody></table>
+<p>These four are <code>Traversable</code> methods. <code>mapM</code> and <code>sequence</code> have historical names, but belong to <code>Traversable</code>, not the <code>Monad</code> class.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">map</span> checkPositive [<span class="number">1</span>,-<span class="number">2</span>]      <span class="comment">-- [Just 1,Nothing]</span></span><br><span class="line"><span class="title">traverse</span> checkPositive [<span class="number">1</span>,-<span class="number">2</span>] <span class="comment">-- Nothing</span></span><br><span class="line"><span class="title">sequenceA</span> [<span class="type">Just</span> <span class="number">1</span>, <span class="type">Nothing</span>]   <span class="comment">-- Nothing</span></span><br><span class="line"></span><br><span class="line"><span class="comment">-- The types show the difference:</span></span><br><span class="line"><span class="title">map</span> checkPositive      :: [<span class="type">Int</span>] -&gt; [<span class="type">Maybe</span> <span class="type">Int</span>]</span><br><span class="line"><span class="title">traverse</span> checkPositive :: [<span class="type">Int</span>] -&gt; <span class="type">Maybe</span> [<span class="type">Int</span>]</span><br></pre></td></tr></table></figure>
+
+<p>Relationships:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">sequenceA</span> = traverse id</span><br><span class="line"></span><br><span class="line"><span class="comment">-- For lists:</span></span><br><span class="line"><span class="title">traverse</span> g xs = sequenceA (map g xs)</span><br></pre></td></tr></table></figure>
+
+<p>Helpers such as <code>traverse_</code>, <code>sequenceA_</code>, <code>mapM_</code>, and <code>sequence_</code> discard collected results and only need a <code>Foldable</code> input. For example, <code>traverse_ checkPositive [1,2]</code> gives <code>Just ()</code>, and <code>mapM_ print [1,2]</code> prints each value on a separate line. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Traversable.html">Data.Traversable</a>.</p>
+<h2 id="10-Monad-a-result-chooses-the-next-computation"><a href="#10-Monad-a-result-chooses-the-next-computation" class="headerlink" title="10. Monad: a result chooses the next computation"></a>10. Monad: a result chooses the next computation</h2><p><code>Monad</code> adds <strong>bind</strong>. The function on the right of <code>&gt;&gt;=</code> receives the value produced on the left and returns the next computation.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(&gt;&gt;=) :: <span class="type">Monad</span> m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&gt;&gt;=</code></td>
+<td>Pass a result to the next effectful function</td>
+<td><code>Just 2 &gt;&gt;= (\x -&gt; Just (x+3))</code> → <code>Just 5</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Sequence computations and discard the first result</td>
+<td><code>Just 2 &gt;&gt; Just 3</code> → <code>Just 3</code></td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Introduce a value; same role as <code>pure</code></td>
+<td><code>return 2 :: Maybe Int</code> → <code>Just 2</code></td>
+</tr>
+</tbody></table>
+<p>These are <code>Monad</code> methods in the <code>base</code> version used here. <code>return</code> does not exit a function. Prefer <code>pure</code> when introducing a value, since it requires only <code>Applicative</code>.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">safeDivide</span> :: <span class="type">Double</span> -&gt; <span class="type">Double</span> -&gt; <span class="type">Maybe</span> <span class="type">Double</span></span><br><span class="line"><span class="title">safeDivide</span> _ <span class="number">0</span> = <span class="type">Nothing</span></span><br><span class="line"><span class="title">safeDivide</span> x y = <span class="type">Just</span> (x / y)</span><br><span class="line"></span><br><span class="line"><span class="type">Just</span> <span class="number">2</span> &gt;&gt;= safeDivide <span class="number">10</span> <span class="comment">-- Just 5.0</span></span><br><span class="line"><span class="type">Just</span> <span class="number">0</span> &gt;&gt;= safeDivide <span class="number">10</span> <span class="comment">-- Nothing</span></span><br><span class="line"><span class="type">Nothing</span> &gt;&gt;= safeDivide <span class="number">10</span> <span class="comment">-- Nothing</span></span><br></pre></td></tr></table></figure>
+
+<p>The next operation now depends on the earlier denominator. Compare this with mapping <code>safeDivide 10</code> over <code>Just 2</code>, which produces <code>Just (Just 5.0)</code>.</p>
+<h3 id="do-notation"><a href="#do-notation" class="headerlink" title="do notation"></a>do notation</h3><p>These expressions are equivalent:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Just</span> <span class="number">2</span> &gt;&gt;= (\x -&gt;</span><br><span class="line">  <span class="type">Just</span> <span class="number">3</span> &gt;&gt;= (\y -&gt;</span><br><span class="line">    pure (x + y)))</span><br><span class="line"></span><br><span class="line"><span class="title">do</span></span><br><span class="line">  x &lt;- <span class="type">Just</span> <span class="number">2</span></span><br><span class="line">  y &lt;- <span class="type">Just</span> <span class="number">3</span></span><br><span class="line">  pure (x + y)</span><br><span class="line"><span class="comment">-- Both produce Just 5.</span></span><br></pre></td></tr></table></figure>
+
+<p><code>do</code> and <code>&lt;-</code> are syntax. <code>x &lt;- action</code> makes the action’s result available as <code>x</code> to subsequent statements; <code>let x = expression</code> introduces an ordinary local binding without a bind operation.</p>
+<p>Monad laws:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">pure</span> x &gt;&gt;= k = k x</span><br><span class="line"><span class="title">m</span> &gt;&gt;= pure = m</span><br><span class="line">(m &gt;&gt;= k) &gt;&gt;= h = m &gt;&gt;= (\x -&gt; k x &gt;&gt;= h)</span><br></pre></td></tr></table></figure>
+
+<p>Useful helpers from <code>Control.Monad</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>join</code></td>
+<td>Flatten one layer of monadic context</td>
+<td><code>join (Just (Just 3))</code> → <code>Just 3</code></td>
+</tr>
+<tr>
+<td><code>=&lt;&lt;</code></td>
+<td>Bind with its arguments flipped</td>
+<td><code>(\x -&gt; Just (x+1)) =&lt;&lt; Just 2</code> → <code>Just 3</code></td>
+</tr>
+<tr>
+<td><code>&gt;=&gt;</code></td>
+<td>Compose two effectful functions from left to right</td>
+<td><code>(checkPositive &gt;=&gt; (\x -&gt; Just (x+1))) 2</code> → <code>Just 3</code></td>
+</tr>
+<tr>
+<td><code>guard</code></td>
+<td>Succeed with <code>()</code> when a condition holds; otherwise use <code>empty</code></td>
+<td><code>guard False :: Maybe ()</code> → <code>Nothing</code></td>
+</tr>
+</tbody></table>
+<p><code>guard</code> actually needs only <code>Alternative</code>, despite living in <code>Control.Monad</code>. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Control-Monad.html">Control.Monad</a>.</p>
+<h3 id="MonadFail-and-MonadPlus"><a href="#MonadFail-and-MonadPlus" class="headerlink" title="MonadFail and MonadPlus"></a>MonadFail and MonadPlus</h3><p><code>MonadFail</code> provides <code>fail :: MonadFail m =&gt; String -&gt; m a</code>. It handles a pattern match that can fail in <code>do</code> notation:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">fail</span> <span class="string">&quot;missing&quot;</span> :: <span class="type">Maybe</span> <span class="type">Int</span> <span class="comment">-- Nothing</span></span><br><span class="line"></span><br><span class="line"><span class="title">firstElement</span> :: [a] -&gt; <span class="type">Maybe</span> a</span><br><span class="line"><span class="title">firstElement</span> xs = <span class="keyword">do</span></span><br><span class="line">  (x:_) &lt;- <span class="type">Just</span> xs</span><br><span class="line">  pure x</span><br><span class="line"></span><br><span class="line"><span class="title">firstElement</span> [<span class="number">1</span>,<span class="number">2</span>] <span class="comment">-- Just 1</span></span><br><span class="line"><span class="title">firstElement</span> []    <span class="comment">-- Nothing</span></span><br></pre></td></tr></table></figure>
+
+<p>This behavior belongs to the <code>Maybe</code> instance. In <code>IO</code>, <code>fail</code> raises an I&#x2F;O error. It is not a universal exception-catching mechanism. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Control-Monad-Fail.html">Control.Monad.Fail</a>.</p>
+<p><code>MonadPlus</code> provides the methods <code>mzero</code> and <code>mplus</code>, corresponding to <code>empty</code> and <code>&lt;|&gt;</code> for its instances:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">mzero</span> :: <span class="type">Maybe</span> <span class="type">Int</span>       <span class="comment">-- Nothing</span></span><br><span class="line"><span class="title">mplus</span> <span class="type">Nothing</span> (<span class="type">Just</span> <span class="number">3</span>)   <span class="comment">-- Just 3</span></span><br><span class="line"><span class="title">mplus</span> [<span class="number">1</span>,<span class="number">2</span>] [<span class="number">3</span>]          <span class="comment">-- [1,2,3]</span></span><br></pre></td></tr></table></figure>
+
+<p>Import them from <code>Control.Monad</code>. For code that only needs failure and choice, an <code>Alternative</code> constraint is sufficient.</p>
+<h2 id="11-Bifunctor-mapping-two-parameters"><a href="#11-Bifunctor-mapping-two-parameters" class="headerlink" title="11. Bifunctor: mapping two parameters"></a>11. Bifunctor: mapping two parameters</h2><p><code>Bifunctor</code> maps both type parameters of a two-parameter type. It is useful for pairs and <code>Either</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bimap</code></td>
+<td>Map both parameters</td>
+<td><code>bimap (+1) (++&quot;!&quot;) (2,&quot;hi&quot;)</code> → <code>(3,&quot;hi!&quot;)</code></td>
+</tr>
+<tr>
+<td><code>first</code></td>
+<td>Map the first parameter</td>
+<td><code>first (++&quot;!&quot;) (Left &quot;bad&quot; :: Either String Int)</code> → <code>Left &quot;bad!&quot;</code></td>
+</tr>
+<tr>
+<td><code>second</code></td>
+<td>Map the second parameter</td>
+<td><code>second (+1) (Right 2 :: Either String Int)</code> → <code>Right 3</code></td>
+</tr>
+</tbody></table>
+<p>Import <code>Data.Bifunctor (bimap, first, second)</code>. In contrast, <code>fmap</code> on <code>Either e</code> only changes <code>Right</code>, and <code>fmap</code> on <code>(,) e</code> only changes the second component. See <a target="_blank" rel="noopener" href="https://hackage.haskell.org/package/base-4.20.2.0/docs/Data-Bifunctor.html">Data.Bifunctor</a>.</p>
+<h2 id="12-A-small-parser-example"><a href="#12-A-small-parser-example" class="headerlink" title="12. A small parser example"></a>12. A small parser example</h2><p>Here is a complete, deliberately small parser to make the <code>Alternative</code> examples runnable. Its result convention is <code>Just (remainingInput, parsedValue)</code>. This convention is defined here; it is not a standard type class requirement. Course-provided parsers may use different types or behavior.</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> Control.Applicative (<span class="type">Alternative(..)</span>)</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">newtype</span> <span class="type">Parser</span> a = <span class="type">Parser</span> &#123; <span class="title">parse</span> :: <span class="type">String</span> -&gt; <span class="type">Maybe</span> (<span class="type">String</span>, <span class="title">a</span>) &#125;</span></span><br><span class="line"><span class="class"></span></span><br><span class="line"><span class="class"><span class="keyword">instance</span> <span class="type">Functor</span> <span class="type">Parser</span> <span class="keyword">where</span></span></span><br><span class="line">  fmap f (<span class="type">Parser</span> p) = <span class="type">Parser</span> $ \input -&gt; <span class="keyword">do</span></span><br><span class="line">    (rest, value) &lt;- p input</span><br><span class="line">    pure (rest, f value)</span><br><span class="line"><span class="class"></span></span><br><span class="line"><span class="class"><span class="keyword">instance</span> <span class="type">Applicative</span> <span class="type">Parser</span> <span class="keyword">where</span></span></span><br><span class="line">  pure value = <span class="type">Parser</span> $ \input -&gt; <span class="type">Just</span> (input, value)</span><br><span class="line">  <span class="type">Parser</span> pf &lt;*&gt; <span class="type">Parser</span> pa = <span class="type">Parser</span> $ \input -&gt; <span class="keyword">do</span></span><br><span class="line">    (rest1, f) &lt;- pf input</span><br><span class="line">    (rest2, value) &lt;- pa rest1</span><br><span class="line">    pure (rest2, f value)</span><br><span class="line"><span class="class"></span></span><br><span class="line"><span class="class"><span class="keyword">instance</span> <span class="type">Alternative</span> <span class="type">Parser</span> <span class="keyword">where</span></span></span><br><span class="line">  empty = <span class="type">Parser</span> $ const <span class="type">Nothing</span></span><br><span class="line">  <span class="type">Parser</span> p &lt;|&gt; <span class="type">Parser</span> q = <span class="type">Parser</span> $ \input -&gt;</span><br><span class="line">    p input &lt;|&gt; q input</span><br><span class="line"></span><br><span class="line"><span class="title">is</span> :: <span class="type">Char</span> -&gt; <span class="type">Parser</span> <span class="type">Char</span></span><br><span class="line"><span class="title">is</span> expected = <span class="type">Parser</span> $ \input -&gt; <span class="keyword">case</span> input <span class="keyword">of</span></span><br><span class="line">  c:cs | c == expected -&gt; <span class="type">Just</span> (cs, c)</span><br><span class="line">  _ -&gt; <span class="type">Nothing</span></span><br></pre></td></tr></table></figure>
+
+<p>Now the operations have concrete meanings:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">parse</span> (many (is <span class="string">&#x27;a&#x27;</span>)) <span class="string">&quot;aaab&quot;</span> <span class="comment">-- Just (&quot;b&quot;,&quot;aaa&quot;)</span></span><br><span class="line"><span class="title">parse</span> (many (is <span class="string">&#x27;a&#x27;</span>)) <span class="string">&quot;bbb&quot;</span>  <span class="comment">-- Just (&quot;bbb&quot;,&quot;&quot;)</span></span><br><span class="line"><span class="title">parse</span> (some (is <span class="string">&#x27;a&#x27;</span>)) <span class="string">&quot;bbb&quot;</span>  <span class="comment">-- Nothing</span></span><br><span class="line"></span><br><span class="line"><span class="title">parse</span> (is <span class="string">&#x27;a&#x27;</span> &lt;|&gt; is <span class="string">&#x27;b&#x27;</span>) <span class="string">&quot;bc&quot;</span> <span class="comment">-- Just (&quot;c&quot;,&#x27;b&#x27;)</span></span><br><span class="line"><span class="title">parse</span> ((,) &lt;$&gt; is <span class="string">&#x27;a&#x27;</span> &lt;*&gt; is <span class="string">&#x27;b&#x27;</span>) <span class="string">&quot;abc&quot;</span> <span class="comment">-- Just (&quot;c&quot;,(&#x27;a&#x27;,&#x27;b&#x27;))</span></span><br><span class="line"></span><br><span class="line"><span class="comment">-- Keep the inside result while requiring both delimiters.</span></span><br><span class="line"><span class="title">parse</span> (is <span class="string">&#x27;(&#x27;</span> *&gt; some (is <span class="string">&#x27;a&#x27;</span>) &lt;* is <span class="string">&#x27;)&#x27;</span>) <span class="string">&quot;(aaa)!&quot;</span></span><br><span class="line"><span class="comment">-- Just (&quot;!&quot;,&quot;aaa&quot;)</span></span><br></pre></td></tr></table></figure>
+
+<p>For this parser, <code>&lt;|&gt;</code> tries the second parser on the original input when the first fails. <code>many</code> accepts zero matches, whereas <code>some</code> requires at least one. A successful parse may leave input unconsumed, so callers must check the remainder when the whole input is required.</p>
+<h2 id="13-Ordinary-functions-that-often-appear-beside-type-classes"><a href="#13-Ordinary-functions-that-often-appear-beside-type-classes" class="headerlink" title="13. Ordinary functions that often appear beside type classes"></a>13. Ordinary functions that often appear beside type classes</h2><p>These operations are useful, but are not methods of the classes above.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+<th>Example → result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>map</code></td>
+<td>Apply a function to each list element</td>
+<td><code>map (+3) [1,2]</code> → <code>[4,5]</code></td>
+</tr>
+<tr>
+<td><code>++</code></td>
+<td>Concatenate two lists</td>
+<td><code>[1,2] ++ [3]</code> → <code>[1,2,3]</code></td>
+</tr>
+<tr>
+<td><code>concat</code></td>
+<td>Flatten a list of lists</td>
+<td><code>concat [[1,2],[3]]</code> → <code>[1,2,3]</code></td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Function application with low precedence</td>
+<td><code>sum $ map (+1) [1,2]</code> → <code>5</code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Function composition; right-hand function runs first</td>
+<td><code>(show . (+1)) 2</code> → <code>&quot;3&quot;</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Return the input unchanged</td>
+<td><code>id 5</code> → <code>5</code></td>
+</tr>
+<tr>
+<td><code>const</code></td>
+<td>Return the first argument and ignore the second</td>
+<td><code>const 5 &quot;hello&quot;</code> → <code>5</code></td>
+</tr>
+<tr>
+<td><code>flip</code></td>
+<td>Swap the first two arguments</td>
+<td><code>flip (-) 2 10</code> → <code>8</code></td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td>Keep list elements satisfying a predicate</td>
+<td><code>filter (&gt;2) [1,2,3,4]</code> → <code>[3,4]</code></td>
+</tr>
+<tr>
+<td><code>zipWith</code></td>
+<td>Combine corresponding list elements</td>
+<td><code>zipWith (+) [1,2] [10,20]</code> → <code>[11,22]</code></td>
+</tr>
+</tbody></table>
+<p>For lists, three different abstractions happen to use concatenation:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[<span class="number">1</span>,<span class="number">2</span>] ++  [<span class="number">3</span>,<span class="number">4</span>] <span class="comment">-- ordinary list function</span></span><br><span class="line">[<span class="number">1</span>,<span class="number">2</span>] &lt;&gt;  [<span class="number">3</span>,<span class="number">4</span>] <span class="comment">-- Semigroup combination</span></span><br><span class="line">[<span class="number">1</span>,<span class="number">2</span>] &lt;|&gt; [<span class="number">3</span>,<span class="number">4</span>] <span class="comment">-- Alternative choice for lists</span></span><br><span class="line"><span class="comment">-- Each produces [1,2,3,4].</span></span><br></pre></td></tr></table></figure>
+
+<p>That agreement is specific to their list instances. For example, <code>Just 2 &lt;|&gt; Just 3</code> gives <code>Just 2</code>, while <code>Sum 2 &lt;&gt; Sum 3</code> gives <code>Sum 5</code>.</p>
+<h2 id="14-Imports-and-a-quick-decision-guide"><a href="#14-Imports-and-a-quick-decision-guide" class="headerlink" title="14. Imports and a quick decision guide"></a>14. Imports and a quick decision guide</h2><p>The following imports cover the examples beyond what <code>Prelude</code> supplies:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> Control.Applicative (<span class="type">Alternative(..)</span>, <span class="title">liftA2</span>)</span><br><span class="line"><span class="keyword">import</span> Control.Monad (<span class="title">join</span>, (=&lt;&lt;), (&gt;=&gt;), guard, MonadPlus(..))</span><br><span class="line"><span class="keyword">import</span> Data.Bifunctor (<span class="title">bimap</span>, <span class="title">first</span>, <span class="title">second</span>)</span><br><span class="line"><span class="keyword">import</span> Data.Foldable</span><br><span class="line">  (fold, foldMap&#x27;, foldl&#x27;, foldr&#x27;, toList, asum, traverse_)</span><br><span class="line"><span class="keyword">import</span> Data.Functor ((&lt;&amp;&gt;), ($&gt;), void)</span><br><span class="line"><span class="keyword">import</span> Data.List.NonEmpty (<span class="type">NonEmpty(..)</span>)</span><br><span class="line"><span class="keyword">import</span> Data.Monoid (<span class="type">Sum(..)</span>, <span class="type">Product(..)</span>, <span class="type">All(..)</span>, <span class="type">Any(..)</span>)</span><br><span class="line"><span class="keyword">import</span> Data.Ratio ((%))</span><br><span class="line"><span class="keyword">import</span> Data.Semigroup (<span class="title">sconcat</span>, <span class="title">stimes</span>)</span><br><span class="line"><span class="keyword">import</span> GHC.Float (<span class="title">log1p</span>, <span class="title">expm1</span>, <span class="title">log1pexp</span>, <span class="title">log1mexp</span>)</span><br><span class="line"><span class="keyword">import</span> Text.Read (<span class="title">readMaybe</span>, <span class="title">readPrec</span>, <span class="title">readListPrec</span>, <span class="type">ReadPrec</span>, <span class="title">readPrec_to_S</span>)</span><br></pre></td></tr></table></figure>
+
+<p>Expressions and expected results can be tried individually in GHCi. Put declarations such as <code>TrafficLight</code>, <code>checkPositive</code>, and the parser instances in a <code>.hs</code> file and load it with <code>:load</code>. The displayed laws use mathematical equality and are not executable Haskell definitions.</p>
+<table>
+<thead>
+<tr>
+<th>What I want to do</th>
+<th>Reach for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Compare two values</td>
+<td><code>Eq</code>, or <code>Ord</code> for ordering</td>
+</tr>
+<tr>
+<td>Convert between values and text</td>
+<td><code>Show</code>, <code>Read</code>, and preferably <code>readMaybe</code> for uncertain input</td>
+</tr>
+<tr>
+<td>Combine values associatively</td>
+<td><code>Semigroup</code></td>
+</tr>
+<tr>
+<td>Combine values and handle an empty collection</td>
+<td><code>Monoid</code></td>
+</tr>
+<tr>
+<td>Apply an ordinary function inside a context</td>
+<td><code>fmap</code> &#x2F; <code>&lt;$&gt;</code></td>
+</tr>
+<tr>
+<td>Apply a function to several contextual arguments</td>
+<td><code>&lt;$&gt;</code> with <code>&lt;*&gt;</code>, or <code>liftA2</code></td>
+</tr>
+<tr>
+<td>Sequence computations while keeping one result</td>
+<td><code>&lt;*</code> or <code>*&gt;</code></td>
+</tr>
+<tr>
+<td>Represent failure, choice, or parser repetition</td>
+<td><code>Alternative</code>: <code>empty</code>, <code>&lt;|&gt;</code>, <code>many</code>, <code>some</code></td>
+</tr>
+<tr>
+<td>Reduce a structure to a result</td>
+<td><code>Foldable</code>: <code>foldr</code>, <code>foldl&#39;</code>, <code>foldMap</code></td>
+</tr>
+<tr>
+<td>Turn a structure of effects into an effect containing a structure</td>
+<td><code>Traversable</code>: <code>traverse</code>, <code>sequenceA</code></td>
+</tr>
+<tr>
+<td>Let an earlier result choose the next computation</td>
+<td><code>Monad</code>: <code>&gt;&gt;=</code> or <code>do</code> notation</td>
+</tr>
+</tbody></table>
+<p>When an operator is confusing, inspect its type with <code>:type</code> and its class with <code>:info</code> in GHCi. The difference between <code>(a -&gt; b)</code>, <code>f (a -&gt; b)</code>, and <code>(a -&gt; f b)</code> explains much of the distinction between <code>Functor</code>, <code>Applicative</code>, and <code>Monad</code>.</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/English/">English</a><a class="post-meta__tags" href="/tags/%E7%BC%96%E7%A8%8B/">编程</a><a class="post-meta__tags" href="/tags/Haskell/">Haskell</a><a class="post-meta__tags" href="/tags/FIT2102/">FIT2102</a></div><div class="post-share"><div class="social-share" data-image="/img/post-bg3.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/07/14/FIT2004%20Sample%20Question/" title="FIT2004 Sample Question"><img class="cover" src="/img/post-bg4.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">FIT2004 Sample Question</div></div><div class="info-2"><div class="info-item-1">Instead of changing an algorithm to fit a problem, a better approach is to modify the problem so that it fits an existing algorithm.Modelling a problem is sometimes the hardest part of solving it. FIT2004 Sample QuestionIn 2026 S1 offering, the final exam of FIT2004 covers 35% of overall marks. The exam is split into three parts, where the last part has 6 questions. Students need to choose 3 questions to answer, and each answered question will hold 5 marks towards the final result. The last...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/11/16/Asynchronous%20Javascript/" title="Asynchronous Javascript"><img class="cover" src="/img/post-bg4.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-11-16</div><div class="info-item-2">Asynchronous Javascript</div></div><div class="info-2"><div class="info-item-1">Asynchronous JSJS has only one thread, so it cannot handle multiple tasks at the same time. But thanks to the non-blocking behaviour, we can carry on to the next task before the last task is finished, this is Asynchronous Javascript. HTTP&#x2F;HTTPSWhen making communication with a server, we use HTTP&#x2F;HTTPS requests. What happens when we make an HTTP&#x2F;HTTPS request:  Parse URL and check cache: to make a request we need to know the url of the server, so we need to parse the...</div></div></div></a><a class="pagination-related" href="/2025/08/04/CS571%20Class%20note%201/" title="CS571 Class note 1"><img class="cover" src="/img/post-bg4.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-08-04</div><div class="info-item-2">CS571 Class note 1</div></div><div class="info-2"><div class="info-item-1">CS571 @UW-MadisonCS571 is a course for basic UI&#x2F;UX design and frontend programming by University of Wisconsin Madison. The course is completely open source for all cs students to learn globally.  The official website of this course is CS571, the latest version is for 2025 Spring.  You can find matching class videos and other materials in this website.   JsonJson(Javascript Object Notation) is basically a way to represent data in a hierarchy key-value pairs. The first tutorial didn’t...</div></div></div></a><a class="pagination-related" href="/2025/09/02/CS571%20API%20Requests/" title="CS571 More about Fetch"><img class="cover" src="/img/post-bg2.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-02</div><div class="info-item-2">CS571 More about Fetch</div></div><div class="info-2"><div class="info-item-1">CS571 API Requests with JavascriptPrerequisites: Solid understanding to Javascript fundamentalslecture video(web dev basic 2) APIs and The DOM(Document Object Model) APIApplication Programming Interfaces(APIs) is a bit like ADTs om data structures. Without knowing the underlying principles, we can use properties assigned to the ADT and carry out our implementation. API, on the other hand, allows us to use complex functionalities using simple syntax in our actual code. Typically, there are...</div></div></div></a><a class="pagination-related" href="/2025/10/21/CSS%20layout%20-%20Flexbox/" title="CSS Layout - Flexbox"><img class="cover" src="/img/post-bg2.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-21</div><div class="info-item-2">CSS Layout - Flexbox</div></div><div class="info-2"><div class="info-item-1">Flexbox display: flex;The main axis and the cross axisThere are two invisible axis that control the flexbox.  The main axis that goes through the center of the box along the flex direction The cross axis that is perpendicular to the main axis   flex-direction: row; defines the direction of the main axis, it can be set to row or column  We use justify-content to control the main axis, and align-items for the cross axis.   For the justify-content, the values can be:  flex-start:...</div></div></div></a><a class="pagination-related" href="/2025/09/18/CSS%20Fundamentals%20(1)/" title="CSS Fundamentals (1)"><img class="cover" src="/img/post-bg3.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-18</div><div class="info-item-2">CSS Fundamentals (1)</div></div><div class="info-2"><div class="info-item-1">CSS Fundamentals (1) - CSS Selectors and Cascading Basic SelectorsType(Element) SelectorIn html we have tags for each element, type selector selects all the elements with the specific tag: 123p &#123;    color: #00c4b6;    &#125;  Class SelectorIn html, we can add class attribute to every element, each element can have multiple classes. The class selector can select elements that have the same class attribute. 123.className &#123;    color: #0d0d0d;&#125; But sometimes we want to style...</div></div></div></a><a class="pagination-related" href="/2025/10/19/CSS%20layout%20-%20Grid/" title="CSS layout - Grid"><img class="cover" src="/img/post-bg3.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-19</div><div class="info-item-2">CSS layout - Grid</div></div><div class="info-2"><div class="info-item-1">Grid LayoutSyntax Grid line: the grid line is the border of each cell, the first grid line is the left border of the first column, same applied to rows.  Grid Container123display: grid;grid-template-columns: repeat(3, 100px) ;grid-template-rows: repeat(2, 200px); This creates a grid with 3 columns and 2 rows, each column is 100px wide and each row is 200px high. However, instead of using repeat(), we can also define the size manually. 12grid-template-columns: 100px, 100px, 100px...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/favicon.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Emulisy</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Emulisy"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Emulisy" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:ianzhang2088979637@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">我的避风港——存储了我的技术博客，读书笔记还有杂谈等~</div></div><div class="card-widget visitor-location-map" id="visitor-location-map"><div class="item-headline"><i class="fas fa-map-marker-alt"></i><span>Your Location</span></div><div class="item-content"><div id="location-container" style="
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+">
+  <div id="map-display" style="
+    margin-bottom: 12px;
+    min-height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.05);
+    cursor: pointer;
+  ">
+    <i class="fas fa-spinner fa-spin"></i>
+  </div>
+
+  <div id="location-text" style="font-size: 14px; font-weight: 700; color: var(--text-highlight-color);">Locating...</div>
+  <div id="location-detail" style="font-size: 12px; opacity: 0.8; margin-top: 2px;"></div>
+
+  <div id="quote-wrapper" style="
+    position: relative;
+    margin-top: 12px;
+    min-height: 60px;
+    cursor: help;
+  ">
+    <div id="quote-en" class="quote-content fade-in"></div>
+    <div id="quote-cn" class="quote-content fade-out"></div>
+  </div>
+
+  <div id="quote-author" style="
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 4px;
+    transition: all 0.3s ease;
+    text-align: left;
+    min-height: 1.2em;
+  "></div>
+</div>
+
+<style>
+  /* 避免容器内容溢出 */
+  #location-container * { box-sizing: border-box; }
+
+  .quote-content {
+    font-size: 12px;
+    line-height: 1.5;
+    font-style: italic;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .fade-out {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #location-container {
+    border: 1px solid var(--light-grey);
+  }
+
+  [data-theme='dark'] #location-container {
+    border: 1px solid #333;
+  }
+</style>
+
+<script>
+  (function() {
+    let switchTimer = null;
+
+    function formatHour12(hour) {
+      const suffix = hour >= 12 ? "PM" : "AM";
+      const h = hour % 12 === 0 ? 12 : hour % 12;
+      return `${h} ${suffix}`;
+    }
+
+    function updateVisitorMap() {
+      const hour = new Date().getHours();
+      // 依赖全局 QuoteService
+      const quote = window.QuoteService?.getQuote(hour);
+      const qEnEl = document.getElementById('quote-en');
+      const qCnEl = document.getElementById('quote-cn');
+      const authorEl = document.getElementById('quote-author');
+      const wrapper = document.getElementById('quote-wrapper');
+
+      // --- 你的原版 Quote 逻辑 (独立出来，不受地图API失败影响) ---
+      if (quote && wrapper) {
+        // 内容初始化
+        qEnEl.innerText = quote.en;
+        qCnEl.innerText = quote.cn;
+        authorEl.innerText = `— ${quote.authorEN}`;
+
+        // 鼠标移入：显示中文
+        wrapper.onmouseenter = () => {
+          if (switchTimer) clearTimeout(switchTimer);
+          switchTimer = setTimeout(() => {
+            qEnEl.classList.replace('fade-in', 'fade-out');
+            qCnEl.classList.replace('fade-out', 'fade-in');
+            authorEl.style.opacity = "0";
+            setTimeout(() => {
+              authorEl.innerText = `— ${quote.authorCN}`;
+              authorEl.style.opacity = "0.6";
+            }, 200);
+          }, 120); 
+        };
+
+        // 鼠标移出：恢复英文
+        wrapper.onmouseleave = () => {
+          if (switchTimer) clearTimeout(switchTimer);
+          switchTimer = setTimeout(() => {
+            qCnEl.classList.replace('fade-in', 'fade-out');
+            qEnEl.classList.replace('fade-out', 'fade-in');
+            authorEl.style.opacity = "0";
+            setTimeout(() => {
+              authorEl.innerText = `— ${quote.authorEN}`;
+              authorEl.style.opacity = "0.6";
+            }, 200);
+          }, 120);
+        };
+      }
+
+      // --- 修改后的地图获取逻辑 ---
+      fetch('https://ipapi.co/json/')
+        .then(res => res.json())
+        .then(data => {
+          if (data.error) throw new Error();
+
+          const { region, city, latitude, longitude } = data;
+          const textEl = document.getElementById('location-text');
+          const detailEl = document.getElementById('location-detail');
+          const mapEl = document.getElementById('map-display');
+
+          // 地图渲染
+          const mapUrl = `https://static-maps.yandex.ru/1.x/?lang=en-US&ll=${longitude},${latitude}&z=4&l=map&size=250,180&pt=${longitude},${latitude},pm2rdm`;
+          mapEl.innerHTML = `<img src="${mapUrl}" style="width:100%; height:auto; display:block; border-radius:10px;">`;
+
+          // 位置渲染
+          textEl.innerHTML = `Welcome, it's ${formatHour12(hour)}`;
+          detailEl.innerHTML = `${region} · ${city}`;
+        })
+        .catch(() => {
+          // 如果API被拦截，停止动画并显示默认文字，避免一直转圈
+          const textEl = document.getElementById('location-text');
+          const detailEl = document.getElementById('location-detail');
+          const mapEl = document.getElementById('map-display');
+
+          if(textEl) textEl.innerHTML = "Welcome back to my world!";
+          if(detailEl) detailEl.innerHTML = "Location hidden";
+          if(mapEl) mapEl.innerHTML = '<i class="fas fa-globe-americas" style="font-size:40px; opacity:0.2;"></i>';
+        });
+    }
+
+    // 注入执行
+    if (document.readyState === 'complete') {
+      updateVisitorMap();
+    } else {
+      window.addEventListener('load', updateVisitorMap);
+    }
+
+    // Pjax 兼容适配（Butterfly 常用）
+    document.addEventListener('pjax:complete', updateVisitorMap);
+  })();
+</script>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-What-is-a-type-class"><span class="toc-number">1.</span> <span class="toc-text">1. What is a type class?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#The-main-relationships"><span class="toc-number">1.1.</span> <span class="toc-text">The main relationships</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Comparing-displaying-and-enumerating-values"><span class="toc-number">2.</span> <span class="toc-text">2. Comparing, displaying, and enumerating values</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Eq-equality"><span class="toc-number">2.1.</span> <span class="toc-text">Eq: equality</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ord-ordering"><span class="toc-number">2.2.</span> <span class="toc-text">Ord: ordering</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Show-and-Read-values-and-text"><span class="toc-number">2.3.</span> <span class="toc-text">Show and Read: values and text</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Enum-and-Bounded-stepping-and-endpoints"><span class="toc-number">2.4.</span> <span class="toc-text">Enum and Bounded: stepping and endpoints</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Numeric-type-classes"><span class="toc-number">3.</span> <span class="toc-text">3. Numeric type classes</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Basic-arithmetic-and-division"><span class="toc-number">3.1.</span> <span class="toc-text">Basic arithmetic and division</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Floating-RealFrac-and-RealFloat-operations"><span class="toc-number">3.2.</span> <span class="toc-text">Floating, RealFrac, and RealFloat operations</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Semigroup-and-Monoid-combining-values"><span class="toc-number">4.</span> <span class="toc-text">4. Semigroup and Monoid: combining values</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Functor-mapping-a-function"><span class="toc-number">5.</span> <span class="toc-text">5. Functor: mapping a function</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Applicative-applying-contextual-functions"><span class="toc-number">6.</span> <span class="toc-text">6. Applicative: applying contextual functions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Alternative-failure-choice-and-repetition"><span class="toc-number">7.</span> <span class="toc-text">7. Alternative: failure, choice, and repetition</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-Foldable-reducing-a-structure"><span class="toc-number">8.</span> <span class="toc-text">8. Foldable: reducing a structure</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-Traversable-collecting-effects"><span class="toc-number">9.</span> <span class="toc-text">9. Traversable: collecting effects</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-Monad-a-result-chooses-the-next-computation"><span class="toc-number">10.</span> <span class="toc-text">10. Monad: a result chooses the next computation</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#do-notation"><span class="toc-number">10.1.</span> <span class="toc-text">do notation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MonadFail-and-MonadPlus"><span class="toc-number">10.2.</span> <span class="toc-text">MonadFail and MonadPlus</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-Bifunctor-mapping-two-parameters"><span class="toc-number">11.</span> <span class="toc-text">11. Bifunctor: mapping two parameters</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-A-small-parser-example"><span class="toc-number">12.</span> <span class="toc-text">12. A small parser example</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-Ordinary-functions-that-often-appear-beside-type-classes"><span class="toc-number">13.</span> <span class="toc-text">13. Ordinary functions that often appear beside type classes</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#14-Imports-and-a-quick-decision-guide"><span class="toc-number">14.</span> <span class="toc-text">14. Imports and a quick decision guide</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/10/17/FIT2102-Haskell-Type-classes/" title="FIT2102 Haskell Type Classes"><img src="/img/post-bg3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="FIT2102 Haskell Type Classes"/></a><div class="content"><a class="title" href="/2026/10/17/FIT2102-Haskell-Type-classes/" title="FIT2102 Haskell Type Classes">FIT2102 Haskell Type Classes</a><time datetime="2026-10-17T15:25:53.000Z" title="发表于 2026-10-17 23:25:53">2026-10-17</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/14/FIT2004%20Sample%20Question/" title="FIT2004 Sample Question"><img src="/img/post-bg4.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="FIT2004 Sample Question"/></a><div class="content"><a class="title" href="/2026/07/14/FIT2004%20Sample%20Question/" title="FIT2004 Sample Question">FIT2004 Sample Question</a><time datetime="2026-07-14T06:32:21.000Z" title="发表于 2026-07-14 14:32:21">2026-07-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/06/20/26S1%20@%20Monash/" title="26S1 at Monash"><img src="/img/post-bg1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="26S1 at Monash"/></a><div class="content"><a class="title" href="/2026/06/20/26S1%20@%20Monash/" title="26S1 at Monash">26S1 at Monash</a><time datetime="2026-06-20T09:57:37.000Z" title="发表于 2026-06-20 17:57:37">2026-06-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/13/Ethereum%20-%20basic%20concepts/" title="Ethereum - basic concepts"><img src="/img/post-bg2.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Ethereum - basic concepts"/></a><div class="content"><a class="title" href="/2026/01/13/Ethereum%20-%20basic%20concepts/" title="Ethereum - basic concepts">Ethereum - basic concepts</a><time datetime="2026-01-13T12:40:51.000Z" title="发表于 2026-01-13 20:40:51">2026-01-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/12/BlockChain%20-%20basic%20concepts/" title="Blcokchain - Basic Concepts"><img src="/img/post-bg3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Blcokchain - Basic Concepts"/></a><div class="content"><a class="title" href="/2026/01/12/BlockChain%20-%20basic%20concepts/" title="Blcokchain - Basic Concepts">Blcokchain - Basic Concepts</a><time datetime="2026-01-12T09:38:41.000Z" title="发表于 2026-01-12 17:38:41">2026-01-12</time></div></div></div></div></div></div></main><footer id="footer" style="background: transparent;"><div id="footer-wrap"><div class="copyright">&copy;2025 - 2026 By Emulisy</div><div class="footer_custom_text"><p style="font-size: 20px; font-family: sans-serif;">
+  我永远喜欢水上由岐~
+</p> <p style="text-align: center;">
+  <a target="_blank" href="https://hexo.io/">
+    <img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&logo=hexo" title="博客框架为Hexo">
+  </a>&nbsp;
+  <a target="_blank" href="https://butterfly.js.org/">
+    <img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&logo=bitdefender" title="主题采用Butterfly">
+  </a>
+</p>
+</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"url","strict":0,"reactions_enabled":1,"emit_metadata":0,"input_position":"bottom","lang":"en"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Emulisy/Emulisy.github.io',
+      'data-repo-id': 'R_kgDOPAbCig',
+      'data-category-id': 'DIC_kwDOPAbCis4C05wb',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/scripts/quotes.js"></script><script id="click-show-text" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-show-text.min.js" data-mobile="true" data-text="D'où venons-nous ?,Que sommes-nous ?,Où allons-nous ?" data-fontsize="15px" data-random="true" async="async"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for an article~" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
