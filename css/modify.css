@@ -1,3 +1,9 @@
+#article-container mjx-container[jax="SVG"]:not([display]) {
+  display: inline-block !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  padding-bottom: 0;
+}
 #page-header {
   background: transparent !important;
 }
